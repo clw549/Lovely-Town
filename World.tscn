@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://c45fnojd5cton"]
+
+[ext_resource type="Texture2D" uid="uid://d0dwbymoahg0j" path="res://PinkSmear.png" id="1_2dftf"]
+[ext_resource type="PackedScene" uid="uid://diabdwyansecm" path="res://player.tscn" id="1_c6gwx"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_2dftf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bcbcq"]
+albedo_texture = ExtResource("1_2dftf")
+uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_js7pq"]
+material = SubResource("StandardMaterial3D_bcbcq")
+size = Vector2(20, 20)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_2dftf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D"]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("PlaneMesh_js7pq")
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("1_c6gwx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6263137, 0)

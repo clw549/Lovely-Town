@@ -1,0 +1,55 @@
+[gd_scene load_steps=2 format=3 uid="uid://1s8oilsyh5hh"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_w5mk0"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Skeleton3D" type="Skeleton3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="PhysicalBone3D" type="PhysicalBone3D" parent="Skeleton3D"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+body_offset = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/PhysicalBone3D"]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_w5mk0")
+
+[node name="ColorRect" type="ColorRect" parent="Skeleton3D/PhysicalBone3D/CollisionShape3D"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Skeleton3D/PhysicalBone3D/CollisionShape3D"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PhysicalBone3D2" type="PhysicalBone3D" parent="Skeleton3D"]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+body_offset = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/PhysicalBone3D2"]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_w5mk0")
+
+[node name="ColorRect" type="ColorRect" parent="Skeleton3D/PhysicalBone3D2/CollisionShape3D"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="Skeleton3D/PhysicalBone3D2/CollisionShape3D"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7360717, -1.1920929e-07, -0.83616495)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_w5mk0")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody3D/CollisionShape3D2"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="StaticBody3D/CollisionShape3D2"]
+offset_right = 40.0
+offset_bottom = 40.0

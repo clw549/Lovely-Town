@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://diabdwyansecm"]
+
+[ext_resource type="Script" uid="uid://danouyiitdg7m" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://mlrup0doxxnx" path="res://CameraControls.gd" id="2_onrkg"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_onrkg"]
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+script = ExtResource("1_4flbx")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_onrkg")
+
+[node name="Node3D" type="Node3D" parent="."]
+script = ExtResource("2_onrkg")
+
+[node name="Camera3D" type="Camera3D" parent="Node3D"]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.70710677, -0.7071068, -0.5, 0.5, 4.177158, 7.3062525, 4.2170706)

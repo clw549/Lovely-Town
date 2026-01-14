@@ -1,0 +1,169 @@
+[gd_scene load_steps=21 format=3 uid="uid://cjaxt0x7w56ug"]
+
+[ext_resource type="Texture2D" uid="uid://d303kq2kchhf1" path="res://FloorTilePink.png" id="2_3no1f"]
+[ext_resource type="Texture2D" uid="uid://b1mwhogxq6nmo" path="res://FloorTilePink.jpg" id="2_43lh5"]
+[ext_resource type="Texture2D" uid="uid://d0dwbymoahg0j" path="res://PinkSmear.png" id="3_43lh5"]
+[ext_resource type="PackedScene" uid="uid://diabdwyansecm" path="res://player.tscn" id="5_0o016"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_abmo3"]
+resource_name = "NormalFloor"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d1b5o"]
+size = Vector3(1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0o016"]
+size = Vector3(1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iwag4"]
+albedo_texture = ExtResource("2_43lh5")
+detail_enabled = true
+detail_blend_mode = 3
+detail_albedo = ExtResource("2_3no1f")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_3748a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_svket"]
+size = Vector3(0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_svket"]
+size = Vector3(0, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3no1f"]
+size = Vector3(1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xoys5"]
+albedo_texture = ExtResource("3_43lh5")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+stencil_flags = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_43lh5"]
+material = SubResource("StandardMaterial3D_xoys5")
+size = Vector3(1, 1, 0)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_43lh5"]
+bounce = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0o016"]
+
+[sub_resource type="Curve" id="Curve_43lh5"]
+_data = [Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_0o016"]
+texture_mode = 1
+curve = SubResource("Curve_43lh5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_43lh5"]
+emission_enabled = true
+emission = Color(0.9084833, 0.14842352, 0.63657165, 1)
+emission_energy_multiplier = 6.54
+emission_texture = SubResource("CurveTexture_0o016")
+
+[sub_resource type="SphereMesh" id="SphereMesh_iwag4"]
+material = SubResource("StandardMaterial3D_43lh5")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -2, -2, -2)
+physics_material_override = SubResource("PhysicsMaterial_abmo3")
+
+[node name="Floor" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_d1b5o")
+
+[node name="FloorTexture" type="CSGMesh3D" parent="StaticBody3D/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0007277131, -5.9604645e-08, -0.0022534728)
+mesh = SubResource("BoxMesh_0o016")
+material = SubResource("StandardMaterial3D_iwag4")
+
+[node name="FloorTexture2" type="CSGMesh3D" parent="StaticBody3D/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1543281, 1.0508193, 1.5109792)
+use_collision = true
+mesh = SubResource("BoxMesh_0o016")
+material = SubResource("StandardMaterial3D_iwag4")
+
+[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0007277131, -5.9604645e-08, -0.0022534728)
+mesh = SubResource("ArrayMesh_3748a")
+
+[node name="Wallx1" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+shape = SubResource("BoxShape3D_svket")
+
+[node name="WallTexture" type="CSGMesh3D" parent="StaticBody3D/Wallx1"]
+visibility_range_begin = 4.0
+visibility_range_begin_margin = 1.0
+visibility_range_end_margin = 1.0
+visibility_range_fade_mode = 1
+mesh = SubResource("BoxMesh_svket")
+
+[node name="Wallx2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+shape = SubResource("BoxShape3D_svket")
+
+[node name="WallTexture" type="CSGMesh3D" parent="StaticBody3D/Wallx2"]
+visibility_range_begin = 4.0
+visibility_range_begin_margin = 1.0
+visibility_range_end_margin = 1.0
+visibility_range_fade_mode = 1
+mesh = SubResource("BoxMesh_svket")
+
+[node name="Wallz1" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+shape = SubResource("BoxShape3D_3no1f")
+
+[node name="WallTexture" type="CSGMesh3D" parent="StaticBody3D/Wallz1"]
+visibility_range_begin = 4.0
+visibility_range_begin_margin = 1.0
+visibility_range_end_margin = 1.0
+visibility_range_fade_mode = 1
+mesh = SubResource("BoxMesh_43lh5")
+
+[node name="wallz2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+shape = SubResource("BoxShape3D_3no1f")
+
+[node name="WallTexture" type="CSGMesh3D" parent="StaticBody3D/wallz2"]
+visibility_range_begin = 4.0
+visibility_range_begin_margin = 1.0
+visibility_range_end_margin = 1.0
+visibility_range_fade_mode = 1
+mesh = SubResource("BoxMesh_43lh5")
+
+[node name="ball" type="RigidBody3D" parent="."]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, -1.7474961, -0.9222026, -1.560049)
+physics_material_override = SubResource("PhysicsMaterial_43lh5")
+linear_velocity = Vector3(0, -5, 0)
+angular_velocity = Vector3(0, 1.5707964, 15.707963)
+constant_force = Vector3(0, 2, 1)
+constant_torque = Vector3(1, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ball"]
+shape = SubResource("SphereShape3D_0o016")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ball"]
+mesh = SubResource("SphereMesh_iwag4")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="ball"]
+light_color = Color(0.9098039, 0.14901961, 0.63529414, 1)
+light_energy = 2.951
+light_indirect_energy = 1.26
+light_volumetric_fog_energy = 1.78
+omni_range = 1.3628227
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("5_0o016")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8548834, 2.1968226, 5.2261877)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -2, 3.654, -2)
+light_energy = 16.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 16.0
+light_specular = 16.0
+shadow_enabled = true
+spot_range = 8.456835
+spot_angle = 14.91752
