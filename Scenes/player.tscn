@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://diabdwyansecm"]
 
-[ext_resource type="Script" uid="uid://danouyiitdg7m" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://danouyiitdg7m" path="res://Scripts/player.gd" id="1_4flbx"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_onrkg"]
 

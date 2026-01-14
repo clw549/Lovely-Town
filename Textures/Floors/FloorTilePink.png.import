@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1mwhogxq6nmo"
-path.s3tc="res://.godot/imported/FloorTilePink.jpg-1bc4770809f6431d70310d8100705def.s3tc.ctex"
+uid="uid://d303kq2kchhf1"
+path.s3tc="res://.godot/imported/FloorTilePink.png-1c49c507cef966e02323dda8740f009c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://FloorTilePink.jpg"
-dest_files=["res://.godot/imported/FloorTilePink.jpg-1bc4770809f6431d70310d8100705def.s3tc.ctex"]
+source_file="res://Textures/Floors/FloorTilePink.png"
+dest_files=["res://.godot/imported/FloorTilePink.png-1c49c507cef966e02323dda8740f009c.s3tc.ctex"]
 
 [params]
 
