@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0jw6psf4aq44"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2ffbj"]
+size = Vector3(0, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvpd3"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WallTexture" type="CSGMesh3D" parent="."]
+visibility_range_begin = 4.0
+visibility_range_begin_margin = 1.0
+visibility_range_end_margin = 1.0
+visibility_range_fade_mode = 1
+mesh = SubResource("BoxMesh_2ffbj")
+material = SubResource("StandardMaterial3D_tvpd3")
